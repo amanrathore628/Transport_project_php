@@ -1,0 +1,131 @@
+body {
+  background: linear-gradient(120deg, #aee9f7, #ffd166, #f9a825, #7ed957);
+  background-size: 400% 400%;
+  animation: gradientBG 15s ease infinite;
+}
+@keyframes gradientBG {
+  0% {background-position: 0% 50%;}
+  50% {background-position: 100% 50%;}
+  100% {background-position: 0% 50%;}
+}
+
+.profile-container {
+  max-width: 500px;
+  margin: 50px auto 80px auto;
+  background: #fff;
+  padding: 30px;
+  border-radius: 16px;
+  box-shadow: 0 4px 24px rgba(32,58,67,0.10);
+  text-align: center;
+  position: relative;
+  z-index: 2;
+}
+.profile-container h2 {
+  margin-top: 10px;
+  font-size: 2rem;
+  color: #203a43;
+  font-weight: 800;
+  letter-spacing: 1px;
+}
+.profile-success {
+  color: #1ca11c;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+.profile-error {
+  color: #f44336;
+  font-weight: bold;
+  margin-bottom: 18px;
+}
+.edit-profile-form {
+  text-align: left;
+  margin-top: 18px;
+}
+.edit-profile-form label {
+  font-weight: 600;
+  margin-bottom: 6px;
+  color: #203a43;
+  display: block;
+}
+.edit-profile-form input[type="text"],
+.edit-profile-form input[type="password"],
+.edit-profile-form input[type="file"] {
+  width: 100%;
+  padding: 10px;
+  margin-bottom: 14px;
+  border-radius: 8px;
+  border: 1.5px solid #ffd166;
+  font-size: 1rem;
+  background: #fffbe6;
+  transition: border-color 0.3s;
+}
+.edit-profile-form input[type="text"]:focus,
+.edit-profile-form input[type="password"]:focus {
+  border-color: #f9a825;
+  outline: none;
+}
+.profile-photo {
+  border-radius: 50%;
+  object-fit: cover;
+  margin-bottom: 10px;
+  box-shadow: 0 2px 8px rgba(255,168,37,0.13);
+}
+.edit-profile-btn {
+  width: 100%;
+  background: #ffd166;
+  color: #203a43;
+  font-weight: 700;
+  border-radius: 8px;
+  padding: 12px 0;
+  font-size: 1.1rem;
+  border: none;
+  box-shadow: 0 2px 8px rgba(255,168,37,0.13);
+  cursor: pointer;
+  transition: background 0.2s, color 0.2s;
+}
+.edit-profile-btn:hover {
+  background: #f9a825;
+  color: #fff;
+}
+@media (max-width: 600px) {
+  .profile-container {
+    padding: 16px;
+    margin: 20px 4px 80px 4px;
+  }
+}
+
+.fade-in {
+  animation: fadeInUp 1s;
+}
+@keyframes fadeInUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.profile-subtitle {
+  color: #444;
+  font-size: 1.08em;
+  margin-bottom: 18px;
+  margin-top: -8px;
+  text-align: center;
+}
+/* Animated background shapes for modern dynamic look */
+.animated-bg-shape {
+  position: fixed;
+  z-index: 0;
+  opacity: 0.10;
+  border-radius: 50%;
+  animation: floatShape 8s ease-in-out infinite alternate, rotateShape 40s linear infinite;
+  pointer-events: none;
+}
+.animated-bg-shape.shape1 { width: 180px; height: 180px; left: 2vw; top: 8vh; background: #ff8000; animation-delay: 0s; }
+.animated-bg-shape.shape2 { width: 120px; height: 120px; right: 4vw; top: 18vh; background: #1ca11c; animation-delay: 2s; }
+.animated-bg-shape.shape3 { width: 90px; height: 90px; left: 12vw; bottom: 8vh; background: #203a43; animation-delay: 4s; }
+.animated-bg-shape.shape4 { width: 140px; height: 140px; right: 10vw; bottom: 10vh; background: #ffd166; animation-delay: 1s; }
+@keyframes floatShape {
+  0% { transform: translateY(0) scale(1); }
+  100% { transform: translateY(-30px) scale(1.07); }
+}
+@keyframes rotateShape {
+  0% { transform: rotate(0deg) scale(1); }
+  100% { transform: rotate(360deg) scale(1.07); }
+} 

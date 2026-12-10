@@ -1,0 +1,151 @@
+/* Container styling 
+.container {
+  max-width: 900px;
+  margin: 30px auto;
+  background: #fff;
+  padding: 30px 40px;
+  border-radius: 10px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+} */ 
+
+/* Search section styling with border and shadow */
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 20px;
+  margin-bottom: 30px;
+  background-color: #fff8f0;
+  padding: 25px 30px;
+  border-radius: 10px;
+  border: 2px solid #ffffff;
+  box-shadow: 0 4px 12px rgba(255, 255, 255, 0.4);
+}
+
+/* Title styling */
+.title {
+  text-align: center;
+  font-size: 2rem;
+  margin-bottom: 25px;
+  color: #000000;
+  font-weight: 700;
+}
+
+/* Search form label styling */
+.search-form label {
+  font-weight: 600;
+  color: #ffffff;
+  align-self: center;
+  min-width: 70px;
+}
+
+/* Select dropdown styling */
+.search-form select {
+  padding: 8px 12px;
+  border: 1.5px solid #979797;
+  border-radius: 6px;
+  font-size: 1rem;
+  min-width: 180px;
+  transition: border-color 0.3s ease;
+  cursor: pointer;
+  color: #333;
+  background-color: #fff;
+}
+
+.search-form select:focus {
+  border-color: #ffffff;
+  outline: none;
+  box-shadow: 0 0 5px rgba(255, 136, 0, 0.6);
+}
+
+/* Search button styling */
+.btn {
+  padding: 10px 25px;
+  background-color: #ff945a;
+  color: #fff;
+  border: none;
+  border-radius: 6px;
+  font-size: 1rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+  align-self: center;
+  min-width: 120px;
+  box-shadow: 0 3px 8px rgba(0, 0, 0, 0.6);
+}
+
+.btn:hover {
+  background-color: #ffffff;
+  box-shadow: 0 4px 12px rgba(204, 110, 0, 0.8);
+}
+
+/* Subtitle styling */
+.subtitle {
+  margin: 20px 0 15px;
+  font-size: 1.5rem;
+  text-align: center;
+  color: #ff8800;
+  font-weight: 600;
+}
+
+/* Transport table styling */
+.transport-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 1rem;
+}
+
+.transport-table th,
+.transport-table td {
+  padding: 12px 15px;
+  border: 1px solid #6c6c6c;
+  text-align: center;
+  color: #333;
+}
+
+.transport-table th {
+  background-color: #ff8800;
+  color: #fff;
+  font-weight: 700;
+}
+
+.transport-table tr:nth-child(even) {
+  background-color: #fff3e6;
+}
+
+/* No data message */
+.no-data {
+  text-align: center;
+  color: #a6a6a6;
+  font-weight: 600;
+  padding: 15px 0;
+}
+
+/* Book button inside table */
+.transport-table .btn {
+  padding: 6px 18px;
+  font-size: 0.9rem;
+  border-radius: 5px;
+  background-color: #ff8800;
+  box-shadow: 0 2px 6px rgba(255, 136, 0, 0.5);
+  transition: background-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.transport-table .btn:hover {
+  background-color: #ffffff;
+  box-shadow: 0 3px 10px rgba(204, 110, 0, 0.7);
+}
+
+/* Responsive adjustments */
+@media (max-width: 600px) {
+  .search-form {
+    flex-direction: column;
+    gap: 15px;
+  }
+
+  .search-form select,
+  .btn {
+    min-width: 100%;
+  }
+}

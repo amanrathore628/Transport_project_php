@@ -1,0 +1,309 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap');
+
+/* Analysis Page Styles */
+body {
+    min-height: 100vh;
+    font-family: 'Poppins', 'Roboto', Arial, sans-serif;
+    margin: 0;
+    padding: 0;
+    /* Animated gradient background */
+    background: linear-gradient(120deg, #aee9f7, #ffd166, #f9a825, #7ed957);
+    background-size: 400% 400%;
+    animation: gradientBG 15s ease infinite;
+}
+
+@keyframes gradientBG {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+
+.analysis-container {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 24px 32px 24px;
+    position: relative;
+    z-index: 1;
+    animation: floatContainer 7s ease-in-out infinite;
+}
+
+.analysis-container h1 {
+    font-size: 2.5rem;
+    font-weight: 800;
+    color: #203a43;
+    margin-bottom: 36px;
+    text-align: center;
+    letter-spacing: 1px;
+    text-shadow: 0 2px 12px rgba(255,255,255,0.3);
+    animation: fadeInDown 1s;
+}
+
+@keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Stats Grid */
+.stats-grid {
+    display: flex;
+    gap: 32px;
+    justify-content: center;
+    margin-bottom: 32px;
+    animation: fadeInGrid 1.2s;
+}
+
+.stat-card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 18px;
+    box-shadow: 0 4px 24px 0 rgba(0,0,0,0.08);
+    padding: 32px 40px;
+    text-align: center;
+    min-width: 180px;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: cardPopIn 0.8s cubic-bezier(0.23, 1.02, 0.32, 1) both;
+    position: relative;
+    overflow: hidden;
+}
+
+.stat-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 0 24px 6px #ffd166, 0 12px 36px 0 rgba(0,0,0,0.16);
+    border: 1.5px solid #ffd166;
+}
+
+@keyframes bounceStat {
+    0%, 100% { transform: scale(1); }
+    20% { transform: scale(1.15); }
+    40% { transform: scale(0.95); }
+    60% { transform: scale(1.08); }
+    80% { transform: scale(0.98); }
+}
+
+.stat-number {
+    font-size: 2.8rem;
+    font-weight: 700;
+    color: #f9a825;
+    margin-top: 10px;
+    text-shadow: 0 2px 8px #fffbe6;
+    animation: bounceStat 2.5s infinite;
+}
+
+/* Charts Grid */
+.charts-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 32px;
+    justify-content: center;
+    animation: fadeInGrid 1.2s;
+}
+
+.chart-card {
+    background: rgba(255,255,255,0.85);
+    border-radius: 18px;
+    box-shadow: 0 4px 24px 0 rgba(0,0,0,0.08);
+    padding: 28px 32px 24px 32px;
+    min-width: 320px;
+    flex: 1 1 320px;
+    max-width: 350px;
+    margin-bottom: 24px;
+    text-align: center;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: cardPopIn 0.8s cubic-bezier(0.23, 1.02, 0.32, 1) both;
+    position: relative;
+    overflow: hidden;
+}
+
+.chart-card:hover {
+    transform: translateY(-8px) scale(1.05);
+    box-shadow: 0 0 24px 6px #ffd166, 0 12px 36px 0 rgba(0,0,0,0.16);
+    border: 1.5px solid #ffd166;
+}
+
+.chart-card h3 {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #203a43;
+    margin-bottom: 18px;
+    letter-spacing: 0.5px;
+}
+
+canvas {
+    margin: 0 auto;
+    display: block;
+    background: #f9f9f9;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(255, 136, 0, 0.07);
+    transition: box-shadow 0.3s;
+}
+
+/* Animated floating shapes in background */
+.animated-bg-shape {
+    position: absolute;
+    z-index: 0;
+    opacity: 0.13;
+    border-radius: 50%;
+    animation: floatShape 8s ease-in-out infinite alternate, rotateShape 40s linear infinite;
+}
+
+.animated-bg-shape.shape1 {
+    width: 180px; height: 180px; left: 2vw; top: 8vh; background: #ff8800; animation-delay: 0s; }
+.animated-bg-shape.shape2 {
+    width: 120px; height: 120px; right: 4vw; top: 18vh; background: #1ca11c; animation-delay: 2s; }
+.animated-bg-shape.shape3 {
+    width: 90px; height: 90px; left: 12vw; bottom: 8vh; background: #203a43; animation-delay: 4s; }
+.animated-bg-shape.shape4 {
+    width: 140px; height: 140px; right: 10vw; bottom: 10vh; background: #ffd166; animation-delay: 1s; }
+
+@keyframes floatShape {
+    0% { transform: translateY(0) scale(1); }
+    100% { transform: translateY(-30px) scale(1.07); }
+}
+
+@keyframes rotateShape {
+    0% { transform: rotate(0deg) scale(1); }
+    100% { transform: rotate(360deg) scale(1.07); }
+}
+
+@media (max-width: 900px) {
+    .stats-grid, .charts-grid {
+        flex-direction: column;
+        align-items: center;
+    }
+    .analysis-container {
+        padding: 24px 6px 16px 6px;
+    }
+}
+
+@media (max-width: 600px) {
+    .analysis-container { padding: 0.5rem 0.1rem; }
+    .stats-grid { flex-direction: column; gap: 1rem; }
+    .charts-grid { flex-direction: column; gap: 1rem; }
+    .chart-card { min-width: 120px; max-width: 100vw; padding: 0.5rem 0.2rem; }
+}
+
+/* SVG Landscape Background and Animated Elements (from login.css) */
+.svg-bg {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+  overflow: hidden;
+  background: #aee9f7;
+  z-index: 1;
+}
+.landscape-svg {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  min-height: 600px;
+  z-index: 2;
+  pointer-events: none;
+}
+.svg-obj {
+  position: absolute;
+  width: 7vw;
+  min-width: 40px;
+  max-width: 70px;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+  animation: swayTree 3s ease-in-out infinite alternate;
+}
+@keyframes swayTree {
+  0% { transform: rotate(-2deg) scale(1); }
+  100% { transform: rotate(2deg) scale(1.03); }
+}
+.svg-vehicle {
+  position: absolute;
+  width: 70px;
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+}
+.svg-vehicle.road-top {
+  animation: moveTopRoad 13s linear infinite;
+  top: 8vh;
+}
+.svg-vehicle.road-bottom {
+  animation: moveBottomRoad 14s linear infinite;
+  top: 66vh;
+}
+@keyframes moveTopRoad {
+  0% { left: -80px; }
+  100% { left: 100vw; }
+}
+@keyframes moveBottomRoad {
+  0% { left: -80px; }
+  100% { left: 100vw; }
+}
+@media (max-width: 900px) {
+  .svg-obj { width: 10vw; }
+  .svg-vehicle { width: 50px; }
+  .svg-vehicle.road-top { top: 180px; }
+  .svg-vehicle.road-bottom { top: 480px; }
+}
+@media (max-width: 600px) {
+  .svg-obj { width: 16vw; }
+  .svg-vehicle { width: 36px; }
+  .svg-vehicle.road-top { top: 90px; }
+  .svg-vehicle.road-bottom { top: 270px; }
+  .landscape-svg, .svg-bg { min-height: 320px; height: 100vh; }
+}
+
+.analysis-container.analysis-overlay {
+  /* Remove modal/overlay styles */
+  position: static;
+  left: unset;
+  top: unset;
+  transform: unset;
+  z-index: 1;
+  background: rgba(255,255,255,0.97);
+  border-radius: 22px;
+  box-shadow: 0 4px 24px rgba(0,0,0,0.08); /* softer shadow */
+  padding: 2.5rem 2rem 2rem 2rem;
+  min-width: 320px;
+  max-width: 1100px;
+  width: 90vw;
+  margin: 40px auto 0 auto;
+  text-align: center;
+  animation: fadeInDash 1.2s cubic-bezier(.4,0,.2,1);
+}
+@media (max-width: 900px) {
+  .analysis-container.analysis-overlay { padding: 1.2rem 0.2rem; min-width: 220px; max-width: 98vw; }
+}
+@media (max-width: 600px) {
+  .analysis-container.analysis-overlay { min-width: 140px; padding: 1rem 0.2rem; }
+}
+
+/* Add floating animation to analysis container */
+@keyframes floatContainer {
+    0% { transform: translateY(0); }
+    50% { transform: translateY(-10px); }
+    100% { transform: translateY(0); }
+}
+
+/* Fade-in for stats and charts grid */
+@keyframes fadeInGrid {
+    from { opacity: 0; transform: translateY(40px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Ripple effect for cards */
+.ripple {
+    position: absolute;
+    border-radius: 50%;
+    transform: scale(0);
+    animation: rippleEffect 0.6s linear;
+    background: rgba(32, 58, 67, 0.18);
+    pointer-events: none;
+    z-index: 10;
+}
+@keyframes rippleEffect {
+    to {
+        transform: scale(2.5);
+        opacity: 0;
+    }
+} 

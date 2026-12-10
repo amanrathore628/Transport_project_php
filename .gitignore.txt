@@ -1,0 +1,11 @@
+# OS / Editor files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+
+# Composer dependencies (if any)
+vendor/
+
+# Environment / secret config files (optional)
+.env

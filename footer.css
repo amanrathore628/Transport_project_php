@@ -1,0 +1,22 @@
+/* Footer Styles */
+
+.footer {
+  background-color: #0a1a2a;
+  color: #f9a825;
+  text-align: center;
+  padding: 15px 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  font-size: 14px;
+  box-shadow: 0 -2px 10px rgba(0, 0, 0, 0.7);
+  width: 100%;
+  user-select: none;
+  position: fixed;
+  left: 0;
+  bottom: 0;
+  z-index: 100;
+}
+
+.footer p {
+  margin: 0;
+  font-weight: 600;
+}

@@ -1,0 +1,239 @@
+/* Register Page Styles */
+
+body, html {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: #eaf6fb;
+  min-height: 100vh;
+  /* overflow: hidden; */
+}
+
+.svg-bg-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  z-index: 1;
+  overflow: hidden;
+}
+.landscape-svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 2;
+}
+.svg-obj {
+  position: absolute;
+  width: 7vw;
+  min-width: 40px;
+  max-width: 70px;
+  height: auto;
+  z-index: 3;
+  pointer-events: none;
+  user-select: none;
+}
+
+/* Vehicle animation for register page */
+.svg-vehicle {
+  position: absolute;
+  width: 70px;
+  height: auto;
+  z-index: 4;
+  pointer-events: none;
+}
+.svg-vehicle.road-center {
+  top: 60vh;
+  left: -80px;
+  animation: moveCenterRoad 12s linear infinite;
+}
+@keyframes moveCenterRoad {
+  0% { left: -80px; }
+  100% { left: 100vw; }
+}
+
+/* Animate vehicles along curved SVG roads using offset-path */
+.svg-vehicle.curve-left {
+  position: absolute;
+  top: 0;
+  left: 0;
+  offset-path: path('M 0 60 A 50 40 0 0 1 50 70');
+  offset-rotate: auto;
+  animation: moveLeftCurve 7s linear infinite;
+  width: 60px;
+  height: auto;
+  z-index: 5;
+}
+.svg-vehicle.curve-right {
+  position: absolute;
+  top: 0;
+  left: 0;
+  offset-path: path('M 100 60 A 50 40 0 0 0 50 70');
+  offset-rotate: auto;
+  animation: moveRightCurve 8s linear infinite;
+  width: 60px;
+  height: auto;
+  z-index: 5;
+}
+@keyframes moveLeftCurve {
+  0% { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+@keyframes moveRightCurve {
+  0% { offset-distance: 0%; }
+  100% { offset-distance: 100%; }
+}
+
+/* Centered form container like login page */
+.login-container.register-container {
+  left: 50% !important;
+  top: 55% !important;
+  transform: translate(-50%, -50%) !important;
+  position: absolute !important;
+  z-index: 10;
+  background: #fff;
+  border-radius: 18px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.18);
+  padding: 2.8rem 2rem;
+  text-align: center;
+  min-width: 320px;
+  max-width: 480px;
+}
+
+.login-container.register-container h2 {
+  margin-bottom: 20px;
+  color: #ff8800;
+}
+
+.register-form input[type="text"],
+.register-form input[type="email"],
+.register-form input[type="password"] {
+  width: 96%;
+  padding: 12px;
+  margin: 10px 0;
+  font-size: 1.05rem;
+}
+
+.register-form button[type="submit"] {
+  width: 95%;
+  padding: 10px;
+  background-color: #ff8800;
+  color: white;
+  border: none;
+  border-radius: 8px;
+  font-weight: bold;
+  cursor: pointer;
+  margin-top: 10px;
+}
+.register-form button[type="submit"]:hover {
+  background-color: #e07c00;
+}
+
+.profile-photo-selection {
+  margin: 18px 0 10px 0;
+  text-align: left;
+}
+.profile-photo-selection label {
+  display: block;
+  margin-bottom: 10px;
+  color: #555;
+  font-weight: 500;
+}
+.profile-photo-options {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 6px;
+  margin-top: 2px;
+}
+.profile-photo-options label {
+  position: relative;
+  cursor: pointer;
+  transition: transform 0.3s ease;
+}
+.profile-photo-options label:hover {
+  transform: translateY(-3px);
+}
+.profile-photo-options input[type="radio"] {
+  display: none;
+}
+.profile-photo-options img {
+  width: 90%;
+  max-width: 80px;
+  border-radius: 8px;
+  border: 2px solid transparent;
+  transition: all 0.3s ease;
+}
+.profile-photo-options input[type="radio"]:checked + img {
+  border-color: #4CAF50;
+  box-shadow: 0 0 10px rgba(76, 175, 80, 0.3);
+  transform: scale(1.05);
+}
+
+.register-link {
+  margin-top: 20px;
+  font-size: 0.9rem;
+  color: #666;
+}
+.register-link a {
+  color: #ff8800;
+  text-decoration: none;
+  font-weight: bold;
+}
+.register-link a:hover {
+  text-decoration: underline;
+}
+
+@media (max-width: 900px) {
+  .svg-obj { width: 10vw; }
+  .login-container.register-container { padding: 2rem 0.7rem; min-width: 220px; }
+}
+@media (max-width: 600px) {
+  .svg-obj { width: 16vw; }
+  .login-container.register-container { min-width: 140px; padding: 1rem 0.2rem; }
+  .profile-photo-options { grid-template-columns: repeat(2, 1fr); }
+  .profile-photo-options img { max-width: 50px; }
+}
+
+.svg-vehicle-container {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  z-index: 4;
+}
+
+/* Ensure sidebar stays at the left and register form is properly positioned */
+body {
+  margin: 0;
+  padding: 0;
+}
+
+.sidebar {
+  position: fixed !important;
+  top: 56px !important;
+  left: 0 !important;
+  width: 220px !important;
+  height: calc(100vh - 56px) !important;
+  z-index: 1001 !important;
+  background: #101d26 !important;
+}
+
+@media (max-width: 700px) {
+  .sidebar {
+    width: 60px !important;
+    min-width: 60px !important;
+    max-width: 60px !important;
+    padding-left: 0 !important;
+  }
+  .login-container.register-container {
+    left: calc(50% + 30px) !important;
+  }
+}
